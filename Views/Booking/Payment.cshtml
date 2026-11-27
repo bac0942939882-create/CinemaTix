@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Thanh toán";
+    var seats = ViewBag.SeatNames as List<string> ?? new List<string>();
+}
+<h1 class="page-title">Thanh toán vé</h1>
+
+<div class="payment-layout">
+    <section class="panel">
+        <h2>Thông tin đặt vé</h2>
+        <p><strong>Khách hàng:</strong> @ViewBag.CustomerName</p>
+        <p><strong>Số điện thoại:</strong> @ViewBag.Phone</p>
+        <p><strong>Ghế:</strong> @string.Join(", ", seats)</p>
+        <p><strong>Giá mỗi vé:</strong> @(((decimal)ViewBag.Price).ToString("N0")) đ</p>
+        <p class="total">Tổng thanh toán: @(((decimal)ViewBag.Total).ToString("N0")) đ</p>
+    </section>
+    <section class="panel qr-panel">
+        <h2>Quét mã QR để chuyển khoản</h2>
+        <img class="qr-image" src="@ViewBag.QR" alt="Mã QR thanh toán" />
+        <p class="muted">Sau khi chuyển khoản, nhấn nút xác nhận bên dưới để hoàn tất đặt vé.</p>
+        <form asp-action="Payment" method="post">
+            <input type="hidden" name="confirmPayment" value="true" />
+            <button class="btn primary" type="submit">Tôi đã thanh toán</button>
+        </form>
+        <p class="notice">Lưu ý: Đây là bước xác nhận mô phỏng của đồ án, website chưa tự động kiểm tra giao dịch ngân hàng.</p>
+    </section>
+</div>

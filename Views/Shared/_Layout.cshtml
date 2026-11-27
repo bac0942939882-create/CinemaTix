@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CinemaTix</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <div class="nav container">
+        <a class="brand" asp-controller="Home" asp-action="Index">CINEMA<span>TIX</span></a>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            @if (Context.Session.GetString("Role") == "Admin")
+            {
+                <a asp-controller="Admin" asp-action="Index">Quản trị</a>
+            }
+            @if (Context.Session.GetInt32("UserID") != null)
+            {
+                <span class="welcome">Xin chào, @Context.Session.GetString("Username")</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                    <button type="submit" class="logout-link">Đăng xuất</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+            }
+        </nav>
+    </div>
+</header>
+<main class="container main-content">
+    @if (TempData["Message"] != null) { <div class="alert success">@TempData["Message"]</div> }
+    @if (TempData["Error"] != null) { <div class="alert error">@TempData["Error"]</div> }
+    @RenderBody()
+</main>
+<footer><div class="container">© @DateTime.Now.Year CinemaTix - Hệ thống đặt vé xem phim</div></footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

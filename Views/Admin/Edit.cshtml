@@ -1,0 +1,45 @@
+@model Movie
+@{ ViewData["Title"] = Model.MovieID == 0 ? "Thêm phim" : "Sửa phim"; }
+<a class="back-link" asp-action="Index">← Quay lại quản trị</a>
+<section class="form-card wide">
+    <h1>@ViewData["Title"]</h1>
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="MovieID" />
+
+        <label>Tên phim</label>
+        <input asp-for="MovieName" required maxlength="200" />
+
+        <label>Thời lượng (phút)</label>
+        <input asp-for="Duration" type="number" min="1" required />
+
+        <label>Thể loại</label>
+        <input asp-for="Genre" maxlength="100" />
+
+        <label>Ngày phát hành</label>
+        <input asp-for="ReleaseDate" type="date" />
+
+        <label>Trạng thái</label>
+        <select asp-for="Status">
+            <option value="Đang chiếu">Đang chiếu</option>
+            <option value="Sắp chiếu">Sắp chiếu</option>
+        </select>
+
+        <label>Mô tả</label>
+        <textarea asp-for="Description" rows="4"></textarea>
+
+        <label>Chọn ảnh poster từ máy tính</label>
+        <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+        <small>Chấp nhận JPG, JPEG, PNG, WEBP; tối đa 5 MB.</small>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Image))
+        {
+            <div class="current-poster">
+                <p>Ảnh hiện tại (nếu không chọn ảnh mới thì sẽ được giữ nguyên):</p>
+                <img src="~/images/@Model.Image" alt="Poster hiện tại" style="max-width:180px;max-height:240px;object-fit:contain;border-radius:8px;" />
+            </div>
+        }
+
+        <p class="form-error">@ViewBag.Error</p>
+        <button class="btn primary" type="submit">Lưu phim</button>
+    </form>
+</section>

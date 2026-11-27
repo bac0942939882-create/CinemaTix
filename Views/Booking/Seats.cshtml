@@ -1,0 +1,44 @@
+@model List<Seat>
+@{
+    ViewData["Title"] = "Chọn ghế";
+    var booked = ViewBag.BookedSeats as List<int> ?? new List<int>();
+}
+<a class="back-link" asp-controller="Home" asp-action="Index">← Trang chủ</a>
+<h1 class="page-title">Chọn ghế ngồi</h1>
+
+<div class="screen">MÀN HÌNH</div>
+<form asp-action="Seats" method="post">
+    <input type="hidden" name="showtimeId" value="@ViewBag.ShowtimeID" />
+    <div class="seat-legend">
+        <span><i class="seat-sample available"></i> Còn trống</span>
+        <span><i class="seat-sample selected"></i> Đang chọn</span>
+        <span><i class="seat-sample booked"></i> Đã đặt</span>
+    </div>
+    <div class="seat-map">
+    @foreach (var group in Model.GroupBy(x => x.SeatRow).OrderBy(x => x.Key))
+    {
+        <div class="seat-row">
+            <strong>@group.Key</strong>
+            @foreach (var seat in group.OrderBy(x => x.SeatNumber))
+            {
+                if (booked.Contains(seat.SeatID))
+                {
+                    <span class="seat booked" title="Đã đặt">@seat.SeatName</span>
+                }
+                else
+                {
+                    <label class="seat-choice">
+                        <input type="checkbox" name="seatIds" value="@seat.SeatID" />
+                        <span class="seat">@seat.SeatName</span>
+                    </label>
+                }
+            }
+        </div>
+    }
+    </div>
+    <div class="booking-details">
+        <div><label>Họ và tên</label><input name="customerName" required maxlength="100" /></div>
+        <div><label>Số điện thoại</label><input name="phone" required maxlength="20" /></div>
+    </div>
+    <button class="btn primary" type="submit">Tiếp tục thanh toán</button>
+</form>

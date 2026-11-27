@@ -1,0 +1,29 @@
+@model List<Showtime>
+@{ ViewData["Title"] = "Chọn suất chiếu"; }
+<a class="back-link" asp-controller="Home" asp-action="Index">← Quay lại danh sách phim</a>
+<h1 class="page-title">Chọn suất chiếu</h1>
+
+@if (!Model.Any())
+{
+    <div class="empty-panel">Hiện chưa có suất chiếu phù hợp. Vui lòng quay lại sau.</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Ngày chiếu</th><th>Giờ bắt đầu</th><th>Giờ kết thúc</th><th>Giá vé</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.ShowDate.ToString("dd/MM/yyyy")</td>
+                    <td>@s.StartTime.ToString(@"hh\:mm")</td>
+                    <td>@s.EndTime.ToString(@"hh\:mm")</td>
+                    <td>@s.Price.ToString("N0") đ</td>
+                    <td><a class="btn primary small" asp-action="Seats" asp-route-id="@s.ShowtimeID">Chọn ghế</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

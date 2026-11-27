@@ -1,0 +1,17 @@
+@model Booking
+@{ ViewData["Title"] = "Đặt vé thành công"; }
+<section class="success-card">
+    <div class="success-icon">✓</div>
+    <h1>Đặt vé thành công!</h1>
+    <p class="muted">Thông tin đặt vé đã được lưu vào hệ thống.</p>
+    <div class="receipt">
+        <p><strong>Mã đặt vé:</strong> #@Model.BookingID</p>
+        <p><strong>Khách hàng:</strong> @Model.CustomerName</p>
+        <p><strong>Số điện thoại:</strong> @Model.Phone</p>
+        <p><strong>Thời gian:</strong> @Model.BookingDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Phương thức:</strong> @Model.PaymentMethod</p>
+        <p><strong>Trạng thái:</strong> @Model.PaymentStatus</p>
+        <p class="total">Tổng tiền: @Model.TotalAmount.ToString("N0") đ</p>
+    </div>
+    <a class="btn primary" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+</section>

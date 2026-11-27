@@ -1,0 +1,38 @@
+@model List<Movie>
+@{ ViewData["Title"] = "Trang chủ"; }
+<section class="hero">
+    <div>
+        <p class="eyebrow">ĐẶT VÉ TRỰC TUYẾN</p>
+        <h1>Chọn phim hay.<br /><span>Đặt ghế dễ dàng.</span></h1>
+        <p>Khám phá phim đang chiếu và lựa chọn suất chiếu phù hợp.</p>
+    </div>
+    <div class="hero-mark">CT</div>
+</section>
+
+@* Dùng chung một mẫu thẻ phim cho cả hai danh sách. *@
+@foreach (var status in new[] { "Đang chiếu", "Sắp chiếu" })
+{
+    <h2 class="section-title">Phim @status.ToLower()</h2>
+    <div class="movie-grid">
+    @foreach (var movie in Model.Where(x => x.Status == status))
+    {
+        <article class="movie-card">
+            <img src="~/images/@movie.Image" alt="@movie.MovieName" onerror="this.style.display='none'" />
+            <div class="movie-info">
+                <span class="tag @(status == "Sắp chiếu" ? "muted-tag" : "")">@status</span>
+                <h3>@movie.MovieName</h3>
+                <p>@movie.Duration phút · @movie.Genre</p>
+                <p class="description">@movie.Description</p>
+                @if (status == "Đang chiếu")
+                {
+                    <a class="btn primary" asp-controller="Booking" asp-action="Showtimes" asp-route-id="@movie.MovieID">Chọn suất chiếu</a>
+                }
+            </div>
+        </article>
+    }
+    </div>
+}
+@if (!Model.Any())
+{
+    <p class="empty">Chưa có phim trong hệ thống.</p>
+}

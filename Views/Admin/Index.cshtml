@@ -1,0 +1,64 @@
+@model List<Movie>
+@{
+    ViewData["Title"] = "Quản trị";
+    var showtimes = ViewBag.Showtimes as List<Showtime> ?? new List<Showtime>();
+}
+<div class="admin-heading">
+    <div><p class="eyebrow">ADMINISTRATION</p><h1 class="page-title">Quản lý CinemaTix</h1></div>
+    <a class="btn primary" asp-action="Edit">+ Thêm phim</a>
+</div>
+<h2 class="section-title">Danh sách phim</h2>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Tên phim</th><th>Thời lượng</th><th>Trạng thái</th><th>Ảnh</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@m.MovieName</td><td>@m.Duration phút</td><td>@m.Status</td><td>@m.Image</td>
+            <td class="actions">
+                <a class="btn secondary small" asp-action="Edit" asp-route-id="@m.MovieID">Sửa</a>
+                <form asp-action="Delete" asp-route-id="@m.MovieID" method="post" onsubmit="return confirm('Bạn chắc chắn muốn xóa phim này?')">
+                    <button class="btn danger small" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+
+<h2 class="section-title">Thêm suất chiếu</h2>
+<form asp-action="EditShowtime" method="post" class="inline-form">
+    <div><label>Phim</label><select name="MovieID" required>
+        <option value="">-- Chọn phim --</option>
+        @foreach (var m in Model) { <option value="@m.MovieID">@m.MovieName</option> }
+    </select></div>
+    <div><label>Ngày chiếu</label><input type="date" name="ShowDate" required /></div>
+    <div><label>Giờ bắt đầu</label><input type="time" name="StartTime" required /></div>
+    <div><label>Giờ kết thúc</label><input type="time" name="EndTime" required /></div>
+    <div><label>Giá vé</label><input type="number" name="Price" min="1" step="1000" required /></div>
+    <button class="btn primary" type="submit">Thêm suất</button>
+</form>
+
+<h2 class="section-title">Danh sách suất chiếu</h2>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Phim</th><th>Ngày</th><th>Giờ</th><th>Giá vé</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var s in showtimes)
+    {
+        <tr>
+            <td>@s.MovieName</td><td>@s.ShowDate.ToString("dd/MM/yyyy")</td>
+            <td>@s.StartTime.ToString(@"hh\:mm") - @s.EndTime.ToString(@"hh\:mm")</td>
+            <td>@s.Price.ToString("N0") đ</td>
+            <td>
+                <form asp-action="DeleteShowtime" asp-route-id="@s.ShowtimeID" method="post" onsubmit="return confirm('Xóa suất chiếu này?')">
+                    <button class="btn danger small" type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
